@@ -1,6 +1,6 @@
 <div align="center">
 
-# 🚨 AI Intrusion Detection System
+# AI Intrusion Detection System
 
 **Zero-Backend Edge AI Perimeter Security & Real-Time Tactical HUD**
 
@@ -18,7 +18,7 @@ A client-side optical surveillance command center performing real-time neural hu
 
 <br />
 
-## 🌟 Overview
+## Overview
 
 Conventional video surveillance systems rely on streaming continuous high-bandwidth video feeds to remote cloud servers, incurring recurring bandwidth fees, latency delays, and severe privacy hazards.
 
@@ -30,15 +30,15 @@ Conventional video surveillance systems rely on streaming continuous high-bandwi
 
 ---
 
-## 🏗️ In-Browser Inference Pipeline
+## In-Browser Inference Pipeline
 
 ```mermaid
 flowchart LR
-    subgraph ClientOptical["🎥 Optical Capture"]
+    subgraph ClientOptical["Optical Capture"]
         Cam[Hardware Webcam] -->|getUserMedia 30 FPS| Video[HTML5 Video Element]
     end
 
-    subgraph WasmEngine["⚡ Browser WASM Inference Loop (150ms Throttled)"]
+    subgraph WasmEngine["Browser WASM Inference Loop (150ms Throttled)"]
         Video --> Sample[Canvas Frame Extractor]
         Sample --> Letterbox[Resize & Normalize 640x640]
         Letterbox --> Session[ONNX Runtime WebAssembly Session]
@@ -47,7 +47,7 @@ flowchart LR
         RawTensors --> Filter[Class 0 Person Filter + NMS]
     end
 
-    subgraph HUD["🎯 Tactical HUD Rendering"]
+    subgraph HUD["Tactical HUD Rendering"]
         Filter --> BoundingBoxes[Target Coordinates & Conf %]
         BoundingBoxes --> Overlay[Canvas Tactical Reticles & Emerald Brackets]
         BoundingBoxes --> Telemetry[Person Counter & Alert Trigger]
@@ -60,16 +60,16 @@ flowchart LR
 
 ---
 
-## ⚡ Core Technical Features
+## Core Technical Features
 
-- **Decoupled Optical Loop:** Video renders smoothly at `30 FPS` while the inference worker processes frames at an optimal `~6–7 FPS` (`150ms` cadence), maintaining buttery UI performance with zero CPU saturation.
+- **Decoupled Optical Loop:** Video renders smoothly at `30 FPS` while the inference worker processes frames at an optimal `~6–7 FPS` (`150ms` cadence), maintaining responsive UI performance with zero CPU saturation.
 - **Zero API or Server Costs:** Operates without Python, FastAPI, CUDA drivers, or hosted cloud endpoints. Runs entirely on static file hosting (Vercel, GitHub Pages).
 - **Graceful Lifecycle Management:** Hardware camera media tracks automatically start upon arming and cleanly terminate (`track.stop()`) on disarm or scheduled timeout.
-- **Tactical Cybersecurity UI:** Built with dark military-grade aesthetics, audio indicator states, and telemetry diagnostic panels.
+- **Tactical Cybersecurity UI:** Built with dark cybersecurity aesthetics, status indicator states, and telemetry diagnostic panels.
 
 ---
 
-## 💻 Tech Stack
+## Tech Stack
 
 - **UI & Presentation:** React 18, Vite, Lucide React, HTML5 Canvas API.
 - **Edge Inference:** `onnxruntime-web` (WebAssembly Single-Threaded), Ultralytics YOLO11n ONNX.
@@ -77,7 +77,7 @@ flowchart LR
 
 ---
 
-## 🚀 Quickstart
+## Quickstart
 
 ```bash
 # Clone the repository
